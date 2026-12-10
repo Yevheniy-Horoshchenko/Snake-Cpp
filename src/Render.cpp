@@ -5,16 +5,13 @@
 void Render::gameBoard(const Snake& snake, const Apple& apple) {
     horizontalBorder(WIDTH);
 
-    int gameHeight = HEIGHT - 2;
-    int gameWidth = WIDTH - 2;
-
     Point appleCoordinates = apple.getCoordinates();
     Point snakeHead = snake.getHead();
 
-    for (int j = 0; j < gameHeight; j++) {
+    for (int j = 0; j < SUM_OF_GAME_CELLS_HEIGHT; j++) {
         std::cout << "#";
 
-        for (int i = 0; i < gameWidth; i++) {
+        for (int i = 0; i < SUM_OF_GAME_CELLS_WIDTH; i++) {
             if (j == appleCoordinates.y && i == appleCoordinates.x) {
                 std::cout << "@";
 

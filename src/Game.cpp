@@ -42,11 +42,11 @@ void Game::run() {
         render.gameBoard(snake, apple);
 
         if (snake.getSize() <= 5) {
-            std::this_thread::sleep_for(std::chrono::milliseconds(700));
+            std::this_thread::sleep_for(std::chrono::milliseconds(500));
         } else if (snake.getSize() >= 6 && snake.getSize() <= 10) {
             std::this_thread::sleep_for(std::chrono::milliseconds(700));
         } else {
-            std::this_thread::sleep_for(std::chrono::milliseconds(700));
+            std::this_thread::sleep_for(std::chrono::milliseconds(900));
         }
     }
 
@@ -78,14 +78,11 @@ bool Game::isOppositeDirection(char current, char next) {
 }
 
 bool Game::isWallCollision(const Snake& snake) const{
-    int gameWidth = WIDTH - 2;
-    int gameHeight = HEIGHT - 2;
-
     Point snakeHead = snake.getHead();
     const std::vector<Point>& snakeBody = snake.getBody();
 
-    if (snakeHead.x < 0 || snakeHead.x >= gameWidth || 
-        snakeHead.y < 0 || snakeHead.y >= gameHeight) {
+    if (snakeHead.x < 0 || snakeHead.x >= SUM_OF_GAME_CELLS_WIDTH || 
+        snakeHead.y < 0 || snakeHead.y >= SUM_OF_GAME_CELLS_HEIGHT) {
         return true;
     }
 
@@ -99,7 +96,7 @@ bool Game::isWallCollision(const Snake& snake) const{
 }
 
 bool Game::isVictory(size_t snakeSize) {
-    size_t sumOfCells = (WIDTH - 2) * (HEIGHT - 2);
+    size_t sumOfCells = SUM_OF_GAME_CELLS_WIDTH * SUM_OF_GAME_CELLS_HEIGHT;
 
     if (snakeSize == sumOfCells) {
         return true;
