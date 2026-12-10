@@ -3,7 +3,7 @@
 #include "Helper.h"
 
 Snake::Snake() {
-    Point head = Helper::getRandomCoordinates(WIDTH / 2, GAME_HEIGHT);
+    Point head = Helper::getRandomCoordinates(WIDTH / 2, INDEXED_GAME_HEIGHT);
     body.push_back(head);
 }
 
@@ -33,26 +33,6 @@ void Snake::move(char direction) {
 
 void Snake::grow(char direction) {
     Point newSegment = {body.back().x,  body.back().y};
-
-    if (body.size() == 1) {
-        switch (direction) {
-            case 'w':
-                newSegment.y++;
-                break;
-
-            case 'a':
-                newSegment.x++;
-                break;
-
-            case 's':
-                newSegment.y--;
-                break;
-
-            case 'd':
-                newSegment.x--;
-                break;
-        }
-    }
 
     body.push_back(newSegment);
 }

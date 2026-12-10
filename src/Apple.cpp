@@ -18,7 +18,7 @@ void Apple::generateNewCoordinates(const Snake& snake) {
 
     do {
         isTaken = false;
-        newAppleCoordinates = Helper::getRandomCoordinates(GAME_WIDTH,  GAME_HEIGHT);
+        newAppleCoordinates = Helper::getRandomCoordinates(INDEXED_GAME_WIDTH,  INDEXED_GAME_HEIGHT);
 
         for (const auto& segment : snake.getBody()) {
             if (segment.x == newAppleCoordinates.x && segment.y == newAppleCoordinates.y) {
